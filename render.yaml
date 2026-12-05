@@ -1,0 +1,28 @@
+# Optional Render Blueprint for the backend. If your Render service already exists you do
+# NOT need this file - just make sure the same settings/environment variables are set there.
+services:
+  - type: web
+    name: smartsupport-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION          # numpy/faiss wheels exist for 3.12, not always for newer versions
+        value: 3.12.8
+      - key: APP_ENV
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false                  # you paste the value in the Render dashboard
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: AGENT_PASSWORD
+        sync: false
+      - key: ALLOWED_ORIGINS         # your Vercel URL, e.g. https://smartsupport-ai.vercel.app
+        sync: false
+      - key: DATABASE_URL            # PostgreSQL URL - strongly recommended (see README)
+        sync: false
+      - key: AUTH_SECRET
+        generateValue: true

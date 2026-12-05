@@ -1,0 +1,28 @@
+
+# Environment
+# Node / frontend
+# OS / editor
+# Python
+# SmartSupport AI v2
+# Vector index / generated data
+*.db
+*.pyc
+*.pyo
+*.sqlite3
+.DS_Store
+.env
+.idea/
+.pytest_cache/
+.vscode/
+__pycache__/
+backend/.env
+backend/.pytest_cache/
+backend/index_store/
+backend/support.db
+frontend/.vite/
+frontend/dist/
+node_modules/
+venv/
+.env
+.env.*
+!.env.example
